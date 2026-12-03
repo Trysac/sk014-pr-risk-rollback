@@ -1,0 +1,9 @@
+diff --git a/api/openapi.yaml b/api/openapi.yaml
+--- a/api/openapi.yaml
++++ b/api/openapi.yaml
+@@ -12,4 +12,6 @@ components:
+     UserRequest:
+       required:
+         - email
++        - tenant_id
++      x-feature-flag: ff_require_tenant

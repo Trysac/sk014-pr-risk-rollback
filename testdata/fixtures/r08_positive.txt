@@ -1,0 +1,7 @@
+diff --git a/internal/billing/invoice.go b/internal/billing/invoice.go
+--- a/internal/billing/invoice.go
++++ b/internal/billing/invoice.go
+@@ -5,3 +5,4 @@ func computeTotal(cents int) int {
++	cents += 10
+ 	return cents
+ }

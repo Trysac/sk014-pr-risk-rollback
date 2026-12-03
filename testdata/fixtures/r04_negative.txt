@@ -1,0 +1,7 @@
+diff --git a/api/openapi.yaml b/api/openapi.yaml
+--- a/api/openapi.yaml
++++ b/api/openapi.yaml
+@@ -1,3 +1,4 @@
+ openapi: 3.0.3
+ info:
++  description: Clarified authentication header examples
