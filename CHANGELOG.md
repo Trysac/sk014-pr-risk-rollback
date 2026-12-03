@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Added deterministic PR risk classifier (`SK014-R01`..`SK014-R09`), rollback plan generator, CLI (`pr-risk-rollback` / `pr-risk`), and Lite/Pro agent skills.
 - Initial project structure from the factory utility template.

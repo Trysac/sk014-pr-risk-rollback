@@ -1,0 +1,8 @@
+diff --git a/go.mod b/go.mod
+--- a/go.mod
++++ b/go.mod
+@@ -3,3 +3,3 @@ module example.com/app
+ require (
+-	github.com/example/sdk v1.4.2
++	github.com/example/sdk v1.4.3
+ )

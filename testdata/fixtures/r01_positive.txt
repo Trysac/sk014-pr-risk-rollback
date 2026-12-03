@@ -1,0 +1,7 @@
+diff --git a/migrations/001_drop_users_col.sql b/migrations/001_drop_users_col.sql
+--- a/migrations/001_drop_users_col.sql
++++ b/migrations/001_drop_users_col.sql
+@@ -1,2 +1,3 @@
+ -- migration
++ALTER TABLE users DROP COLUMN legacy_token;
++-- feature_flag: ff_drop_legacy_token

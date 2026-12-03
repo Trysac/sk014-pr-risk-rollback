@@ -1,0 +1,6 @@
+diff --git a/migrations/002_add_index.sql b/migrations/002_add_index.sql
+--- a/migrations/002_add_index.sql
++++ b/migrations/002_add_index.sql
+@@ -1,2 +1,3 @@
+ -- safe migration
++ALTER TABLE users ADD COLUMN nickname TEXT DEFAULT '';

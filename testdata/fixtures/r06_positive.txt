@@ -1,0 +1,7 @@
+diff --git a/.github/workflows/release.yml b/.github/workflows/release.yml
+--- a/.github/workflows/release.yml
++++ b/.github/workflows/release.yml
+@@ -5,3 +5,4 @@ jobs:
+   deploy:
+     runs-on: ubuntu-latest
++    timeout-minutes: 20

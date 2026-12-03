@@ -1,0 +1,7 @@
+diff --git a/auth/jwt.go b/auth/jwt.go
+--- a/auth/jwt.go
++++ b/auth/jwt.go
+@@ -10,3 +10,4 @@ func verify(token string) bool {
++	// strict check without feature toggle
+ 	return len(token) > 64
+ }

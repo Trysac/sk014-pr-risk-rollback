@@ -1,55 +1,37 @@
 # pr-risk-rollback
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/Trysac/sk014-pr-risk-rollback.svg)](https://pkg.go.dev/github.com/Trysac/sk014-pr-risk-rollback)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![CI](https://github.com/Trysac/sk014-pr-risk-rollback/actions/workflows/ci.yml/badge.svg)](https://github.com/Trysac/sk014-pr-risk-rollback/actions/workflows/ci.yml)
-
-Classify a pull request by risk from its diff (migrations, config, auth, public API, dependencies) and write a rollback plan. Use before merging or releasing, or when asked about blast radius
-
-## Problem
-
-Describe in two or three sentences the concrete problem this utility solves, who hits it, and what
-they do today without it. Replace this paragraph when the first real feature lands.
+Generic pull request reviews do not quantify potential blast radius or define recovery procedures. This utility helps tech leads classify a PR diff by risk (migrations, config, auth, public API, dependencies) and generate a deterministic rollback plan before merging.
 
 ## Install
 
-```sh
-go get github.com/Trysac/sk014-pr-risk-rollback
+```bash
+go install github.com/Trysac/sk014-pr-risk-rollback/cmd/pr-risk-rollback@latest
 ```
-
-Requires Go 1.23 or newer. No dependencies outside the standard library.
 
 ## Usage
 
-```go
-package main
+Analyze a unified diff file and generate a report:
 
-import (
-	"errors"
-	"fmt"
-
-	"github.com/Trysac/sk014-pr-risk-rollback"
-)
-
-func main() {
-	// Normalize trims surrounding whitespace and lower-cases the text.
-	out, _ := prriskrollback.Normalize("  Hello World ")
-	fmt.Println(out) // -> "hello world"
-
-	// Blank input is rejected explicitly instead of returning an empty string.
-	if _, err := prriskrollback.Normalize("   "); errors.Is(err, prriskrollback.ErrBlank) {
-		fmt.Println("rejected:", err)
-	}
-}
+```bash
+pr-risk-rollback classify --diff pr.patch --format md --fail-on high
 ```
 
-## Documentation
+Example usage against a diff provided via standard input:
 
-- [Architecture](docs/ARCHITECTURE.md) and [decisions](docs/decisions/)
-- [Testing](docs/TESTING.md) and [security](docs/SECURITY.md)
-- [Project record](docs/PROJECT.md) and [stack](docs/STACK.md)
-- [Changelog](CHANGELOG.md) and [contributing guide](CONTRIBUTING.md)
+```go
+report, err := prriskrollback.Analyze(diffText, prriskrollback.Options{})
+if err != nil {
+	log.Fatal(err)
+}
+fmt.Println(report.Level, report.Score, report.RollbackPlan.Strategy)
+```
 
-## License
+## Exit codes
 
-[MIT](LICENSE) (c) 2026 Miguel Gomez
+| Code | Meaning |
+|---|---|
+| 0 | No findings detected (or risk below `--fail-on`). |
+| 1 | Risk findings detected (at or above `--fail-on`). |
+| 2 | Usage error (missing input, invalid flag). |
+
+[See SECURITY.md](docs/SECURITY.md) for vulnerability policy.
